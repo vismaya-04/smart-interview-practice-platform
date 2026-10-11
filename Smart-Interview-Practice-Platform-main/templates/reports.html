@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Performance Reports | Smart Interview{% endblock %}
+{% block content %}
+<section class="report-heading"><div><p class="eyebrow mb-2"><i class="bi bi-bar-chart-fill"></i> PERFORMANCE REPORT</p><h1>Track your interview progress.</h1><p>Use each practice session to identify patterns and improve with purpose.</p></div><a class="btn btn-primary" href="{{ url_for('start_interview') }}"><i class="bi bi-play-fill"></i> Start practice</a></section>
+
+<div class="row g-3 mt-1">
+  <div class="col-md-4"><div class="report-stat"><span>Interviews completed</span><strong>{{ total }}</strong><i class="bi bi-chat-square-text"></i></div></div>
+  <div class="col-md-4"><div class="report-stat"><span>Average score</span><strong>{{ average }}%</strong><i class="bi bi-graph-up-arrow"></i></div></div>
+  <div class="col-md-4"><div class="report-stat"><span>Best score</span><strong>{{ best_score }}%</strong><i class="bi bi-trophy"></i></div></div>
+</div>
+
+<div class="row g-4 mt-2">
+  <div class="col-lg-5"><section class="card border-0 shadow-sm h-100"><div class="card-body p-4"><div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h5 mb-0">Category performance</h2><i class="bi bi-pie-chart text-primary"></i></div>
+    {% if category_rows %}{% for category, count, score in category_rows %}<div class="category-score"><div class="d-flex justify-content-between"><strong>{{ category }}</strong><span>{{ score|round|int }}%</span></div><div class="progress"><div class="progress-bar" style="width: {{ score|round|int }}%"></div></div><small>{{ count }} interview{{ '' if count == 1 else 's' }} completed</small></div>{% endfor %}
+    {% else %}<div class="empty-state"><i class="bi bi-clipboard-data"></i><p>No completed interviews yet.</p><a href="{{ url_for('start_interview') }}">Start your first practice</a></div>{% endif %}
+  </div></section></div>
+  <div class="col-lg-7"><section class="card border-0 shadow-sm h-100"><div class="card-body p-4"><div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h5 mb-0">Interview history</h2><span class="text-muted small">Latest first</span></div>
+    {% if sessions %}<div class="table-responsive"><table class="table report-table align-middle mb-0"><thead><tr><th>Interview</th><th>Date</th><th>Score</th><th></th></tr></thead><tbody>{% for session in sessions %}<tr><td><strong>{{ session.category }}</strong><br><small>{{ session.difficulty }} level · {{ session.total_questions }} questions</small></td><td>{{ session.completed_at.strftime('%d %b %Y') }}</td><td><span class="score-badge {% if session.score >= 75 %}high{% elif session.score >= 45 %}medium{% else %}low{% endif %}">{{ session.score }}%</span></td><td><a class="history-link" href="{{ url_for('interview_result', session_id=session.id) }}">Review <i class="bi bi-arrow-up-right"></i></a></td></tr>{% endfor %}</tbody></table></div>
+    {% else %}<div class="empty-state"><i class="bi bi-chat-left-text"></i><p>Complete a mock interview to see your reports here.</p><a href="{{ url_for('start_interview') }}">Start practice</a></div>{% endif %}
+  </div></section></div>
+</div>
+{% endblock %}

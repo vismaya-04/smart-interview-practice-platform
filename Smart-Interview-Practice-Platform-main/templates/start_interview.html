@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Start Interview | Smart Interview{% endblock %}
+{% block content %}
+<div class="auth-card card shadow-sm border-0 mx-auto"><div class="card-body p-4 p-md-5">
+  <h1 class="h3">Start a Mock Interview</h1>
+  <p class="text-muted">Choose a topic and difficulty. You will answer up to three questions.</p>
+  <form method="post">
+    <div class="mb-3"><label class="form-label">Interview category</label><select class="form-select" name="category" required><option value="">Choose a category</option>{% for category in categories %}<option>{{ category }}</option>{% endfor %}</select></div>
+    <div class="mb-4"><label class="form-label">Difficulty</label><select class="form-select" name="difficulty" required><option value="">Choose a level</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
+    <button class="btn btn-primary w-100">Begin Interview</button>
+  </form>
+</div></div>
+{% endblock %}

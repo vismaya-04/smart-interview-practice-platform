@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Live Interview | Smart Interview{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8">
+  <div class="d-flex justify-content-between align-items-center mb-3"><span class="badge text-bg-primary">{{ session.category }} · {{ session.difficulty }}</span><span class="text-muted">Question {{ session.current_question + 1 }} of {{ session.total_questions }}</span></div>
+  <div class="progress mb-4" role="progressbar"><div class="progress-bar" style="width: {{ ((session.current_question + 1) / session.total_questions * 100)|round }}%"></div></div>
+  <div class="card shadow-sm border-0"><div class="card-body p-4 p-md-5"><p class="text-primary fw-semibold">AI Interviewer</p><h1 class="h3 mb-4">{{ answer.question.question_text }}</h1>
+    <form method="post"><label class="form-label fw-semibold">Your response</label><textarea class="form-control" name="answer_text" rows="8" placeholder="Type your answer as if you are speaking to the interviewer..." required></textarea><button class="btn btn-primary">{{ 'Finish Interview' if session.current_question + 1 == session.total_questions else 'Submit & Next Question' }}</button></form>
+  </div></div>
+</div></div>
+{% endblock %}

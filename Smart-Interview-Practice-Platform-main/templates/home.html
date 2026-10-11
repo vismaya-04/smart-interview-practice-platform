@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Smart Interview Practice Platform{% endblock %}
+{% block content %}
+<section class="hero rounded-4 p-4 p-md-5 text-white overflow-hidden position-relative">
+  <div class="hero-glow"></div><div class="hero-content">
+  <div class="eyebrow"><i class="bi bi-lightning-charge-fill"></i> Your interview preparation partner</div>
+  <h1>Practice smarter.<br><span>Interview stronger.</span></h1>
+  <p>Build confidence through focused mock interviews, helpful feedback, and clear progress tracking.</p>
+  <div class="d-flex flex-wrap gap-3"><a class="btn btn-brand btn-lg" href="{{ url_for('register') }}">Start practising <i class="bi bi-arrow-right"></i></a><a class="btn btn-ghost btn-lg" href="#features">Explore features</a></div>
+  <div class="hero-stats"><div><strong>4+</strong><span>Question types</span></div><div><strong>24/7</strong><span>Practice access</span></div><div><strong>1 goal</strong><span>Your success</span></div></div>
+  </div>
+</section>
+<div class="section-heading mt-5" id="features"><span>HOW IT HELPS</span><h2>Everything you need to prepare well</h2></div>
+<div class="row g-4 mt-1">
+  <div class="col-md-4"><div class="feature-card h-100"><div class="feature-icon blue"><i class="bi bi-journal-text"></i></div><h5>Targeted questions</h5><p>Explore technical, HR, aptitude and coding questions at your own pace.</p></div></div>
+  <div class="col-md-4"><div class="feature-card h-100"><div class="feature-icon violet"><i class="bi bi-chat-square-text"></i></div><h5>Mock interviews</h5><p>Answer realistic prompts in a focused interview environment.</p></div></div>
+  <div class="col-md-4"><div class="feature-card h-100"><div class="feature-icon green"><i class="bi bi-graph-up-arrow"></i></div><h5>Meaningful feedback</h5><p>Understand what went well and where you can improve next.</p></div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | Smart Interview{% endblock %}
+{% block content %}
+<section class="welcome-panel"><div><p class="eyebrow mb-2"><i class="bi bi-sun-fill"></i> YOUR PREPARATION SPACE</p><h1>Welcome back, {{ current_user.name.split(' ')[0] }}.</h1><p>Ready to take one more step toward your next opportunity?</p></div><div class="role-pill"><i class="bi bi-briefcase"></i><span>Target role</span><strong>{{ current_user.target_role or 'Not selected' }}</strong></div></section>
+<div class="row g-3 mt-2">
+  <div class="col-sm-4"><div class="metric-card"><i class="bi bi-chat-square-text"></i><div><span>Interviews completed</span><strong>{{ completed_count }}</strong></div></div></div>
+  <div class="col-sm-4"><div class="metric-card"><i class="bi bi-award"></i><div><span>Average score</span><strong>{{ average_score }}%</strong></div></div></div>
+  <div class="col-sm-4"><div class="metric-card"><i class="bi bi-clock-history"></i><div><span>Last activity</span><strong>{% if latest_session %}{{ latest_session.completed_at.strftime('%d %b') }}{% else %}Start today{% endif %}</strong></div></div></div>
+</div>
+<div class="section-heading mt-5"><span>QUICK ACTIONS</span><h2>Choose how you want to prepare</h2></div>
+<div class="row g-4 mt-1">
+  <div class="col-md-4"><div class="action-card h-100"><div class="feature-icon blue"><i class="bi bi-journal-text"></i></div><h5>Question Bank</h5><p>Browse questions by category and difficulty.</p><a href="{{ url_for('questions') }}">Explore questions <i class="bi bi-arrow-right"></i></a></div></div>
+  <div class="col-md-4"><div class="action-card h-100 featured"><div class="feature-icon violet"><i class="bi bi-mic"></i></div><h5>Mock Interview</h5><p>Practice answering questions in a realistic flow.</p><a href="{{ url_for('start_interview') }}">Start practising <i class="bi bi-arrow-right"></i></a></div></div>
+  <div class="col-md-4"><div class="action-card h-100"><div class="feature-icon green"><i class="bi bi-bar-chart-line"></i></div><h5>Performance Report</h5><p>Review your scores, feedback and weak areas.</p><a href="{{ url_for('reports') }}">View reports <i class="bi bi-arrow-right"></i></a></div></div>
+</div>
+{% endblock %}
